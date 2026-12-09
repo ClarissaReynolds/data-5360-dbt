@@ -7,4 +7,4 @@ select
     street,
     city,
     state
-from {{ source('oliver', 'store') }}
+from {{ source('oliver_dw_source', 'store') }}
