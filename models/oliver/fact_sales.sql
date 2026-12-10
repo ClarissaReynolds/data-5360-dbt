@@ -7,18 +7,18 @@ select
     p.product_key,
     e.employee_key,
     ol.quantity,
-    ol.quantity * ol.unitprice as dollars_sold,
-    ol.unitprice               as unit_price
+    ol.quantity * ol.unit_price as dollars_sold,
+    ol.unit_price               as unit_price
 from {{ source('oliver_dw_source', 'orderline') }} ol
 join {{ source('oliver_dw_source', 'orders') }} o
-    on ol.orderid = o.orderid
+    on ol.order_id = o.order_id
 join {{ ref('oliver_dim_customer') }} c
-    on o.customerid = c.customerid
+    on o.customer_id = c.customer_id
 join {{ ref('oliver_dim_employee') }} e
-    on o.employeeid = e.employeeid
+    on o.employee_id = e.employee_id
 join {{ ref('oliver_dim_store') }} s
-    on o.storeid = s.store_id
+    on o.store_id = s.store_id
 join {{ ref('oliver_dim_product') }} p
-    on ol.productid = p.product_id
+    on ol.product_id = p.product_id
 join {{ ref('oliver_dim_date') }} d
-    on cast(o.orderdate as date) = d.date_id
+    on cast(o.order_date as date) = d.date_id

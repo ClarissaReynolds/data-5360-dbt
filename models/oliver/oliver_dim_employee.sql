@@ -1,10 +1,10 @@
 {{ config(materialized='table') }}
 
 select
-    row_number() over (order by employeeid) as employee_key,
-    employeeid,
-    firstname,
-    lastname,
+    row_number() over (order by employee_id) as employee_key,
+    employee_id,
+    first_name,
+    last_name,
     email,
     phone_number,
     hire_date,
