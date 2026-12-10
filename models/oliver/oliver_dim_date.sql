@@ -1,7 +1,7 @@
 {{ config(materialized='table') }}
 
 with dates as (
-    select distinct cast(orderdate as date) as date_id
+    select distinct cast(order_date as date) as date_id
     from {{ source('oliver_dw_source', 'orders') }}
 )
 
