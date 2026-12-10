@@ -23,10 +23,17 @@ models:
         description: Surrogate primary key
   - name: oliver_dim_date
     description: One row per order date
+  - name: stg_employee_certifications
+    description: Staging model for employee certifications. Parses the certification_json field into certification name, cost, and awarded date. One row per certification record in the source.
+  - name: fact_certification
+    description: >
+      Fact table of certifications earned by employees. Grain: one row per
+      employee per certification awarded on a given date. Contains keys to
+      the employee and date dimensions, plus the certification name and cost.
     columns:
+      - name: employee_key
+        description: Foreign key to oliver_dim_employee
       - name: date_key
-        description: Primary key in YYYYMMDD format
-  - name: fact_sales
-    description: One row per order line
-  - name: sales
-    description: Denormalized sales table for analysts
+        description: Foreign key to oliver_dim_date (the certification awarded date)
+
+        
