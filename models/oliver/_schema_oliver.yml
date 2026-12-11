@@ -2,38 +2,81 @@ version: 2
 
 models:
   - name: oliver_dim_customer
-    description: One row per customer
+    description: "Customer dimension"
     columns:
       - name: cust_key
-        description: Surrogate primary key
+        description: "Surrogate key for customer"
+        data_tests:
+          - unique
+          - not_null
+
   - name: oliver_dim_employee
-    description: One row per employee
+    description: "Employee dimension"
     columns:
       - name: employee_key
-        description: Surrogate primary key
+        data_tests:
+          - unique
+          - not_null
+
   - name: oliver_dim_product
-    description: One row per product
+    description: "Product dimension"
     columns:
       - name: product_key
-        description: Surrogate primary key
+        data_tests:
+          - unique
+          - not_null
+
   - name: oliver_dim_store
-    description: One row per store
+    description: "Store dimension"
     columns:
       - name: store_key
-        description: Surrogate primary key
-  - name: oliver_dim_date
-    description: One row per order date
-  - name: stg_employee_certifications
-    description: Staging model for employee certifications. Parses the certification_json field into certification name, cost, and awarded date. One row per certification record in the source.
-  - name: fact_certification
-    description: >
-      Fact table of certifications earned by employees. Grain: one row per
-      employee per certification awarded on a given date. Contains keys to
-      the employee and date dimensions, plus the certification name and cost.
-    columns:
-      - name: employee_key
-        description: Foreign key to oliver_dim_employee
-      - name: date_key
-        description: Foreign key to oliver_dim_date (the certification awarded date)
+        data_tests:
+          - unique
+          - not_null
+      - name: state
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Alaska', 'Utah', 'Arizona']
 
-        
+  - name: oliver_dim_date
+    description: "Date dimension"
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: "Sales fact. One row per order line."
+    columns:
+      - name: cust_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('oliver_dim_customer')
+                field: cust_key
+      - name: employee_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('oliver_dim_employee')
+                field: employee_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('oliver_dim_product')
+                field: product_key
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('oliver_dim_store')
+                field: store_key
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('oliver_dim_date')
+                field: date_key
