@@ -1,8 +1,7 @@
 {{ config(
     materialized = 'table',
     schema = 'dw_insurance'
-)}}
-
+) }}
 select
     cu.customer_key,
     a.agent_key,
