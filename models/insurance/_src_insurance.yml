@@ -2,11 +2,16 @@ version: 2
 
 sources:
   - name: insurance_landing
-    database: firstnamelastname
-    schema: insurance_dw_source
+    database: CLARISSAREYNOLDS
+    schema: INSURANCE_DW_SOURCE
     tables:
       - name: agents
       - name: claims
       - name: customers
       - name: policies
+
+  - name: insurance_fivetran
+    database: PC_FIVETRAN_DB
+    schema: INSURANCE_DW_SOURCE
+    tables:
       - name: customer_service_interactions
