@@ -1,8 +1,3 @@
-{{ config(
-    materialized = 'table',
-    schema = 'insurance_db_source'
-) }}
-
 select
     interaction_id,
     split_part(customer_name, ' ', 1) as customer_first_name,
@@ -16,4 +11,4 @@ select
     issue_type,
     resolution_status,
     call_duration_min
-from {{ source('insurance_fivetran', 'customer_service_interactions') }}
+from {{ source('insurance_fivetran', 'customer_service_interactions')}}
